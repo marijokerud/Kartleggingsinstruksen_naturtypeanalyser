@@ -5,3 +5,9 @@
 .httr-oauth
 .DS_Store
 .quarto
+*GitHub.R
+*.RDataTmp
+*.xlsx
+*.docx
+*.pdf
+*.Rdata
