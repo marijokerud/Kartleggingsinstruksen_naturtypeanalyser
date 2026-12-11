@@ -183,6 +183,7 @@ save_hist_plot_panels_labeled_PRRL <- function(
       p_panel <- wrap_plots(plotlist = plot_list, ncol = 2) +
         plot_annotation(title = plot_title)
       
+      # ---- Save as PNG ----
       ggsave(
         filename = file.path(
           save_dir,
@@ -198,6 +199,24 @@ save_hist_plot_panels_labeled_PRRL <- function(
         width = 16,
         height = 12,
         dpi = 300
+      )
+      # ---- Save as PDF ----
+      ggsave(
+        filename = file.path(
+          save_dir,
+          paste0(
+            "hist_panel_",
+            str_replace_all(title, "[^[:alnum:]]+", "_"),
+            "_redlist_",
+            str_replace_all(category_code, "[^[:alnum:]]+", "_"),
+            "_PRRL.pdf"
+          )
+        ),
+        plot = p_panel,
+        width = 16,
+        height = 12,
+        units = "in",
+        device = cairo_pdf
       )
     })
   })
